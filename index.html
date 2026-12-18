@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dice Analyzer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Dice Analyzer</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#141f31;--panel2:#1b2940;--line:#2b3b55;--muted:#9aabc3;--text:#f4f7fb;--blue:#68a7ff;--orange:#ffb454;--green:#58d6a3}
+*{box-sizing:border-box}body{margin:0;background:#000;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);padding:env(safe-area-inset-top) 14px calc(22px + env(safe-area-inset-bottom))}
+main{max-width:720px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 14px}.brand{font-size:23px;font-weight:850;letter-spacing:.5px}.sub{color:var(--muted);font-size:12px;margin-top:4px}.pill{border:1px solid var(--line);border-radius:20px;padding:7px 10px;color:var(--muted);font-size:11px}
+.card{background:#000;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #0002}.section{font-weight:800;font-size:19px;margin-bottom:17px;letter-spacing:.2px}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1;min-width:0}label{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}input,select{width:100%;background:#0d1727;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font-size:16px;outline:none}.dice{display:flex;flex-direction:column;gap:13px;margin:10px 0 14px}.diebox{text-align:left;background:transparent;border:0;border-radius:0;padding:8px 0}.choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:10px}.choice{height:54px;border-radius:28px;border:2px solid #333;background:#000;color:#aaa;font-size:20px;font-weight:600;cursor:pointer}.choice.selected{background:#f4f4f4;border-color:#f4f4f4;color:#111}.diebox input{text-align:center;font-weight:800;font-size:20px;padding:10px;width:100%;max-width:90px;margin:auto;display:block}.result{display:block;background:#242424;border:0;border-radius:20px;padding:22px;margin:16px 0}.big{font-size:38px;font-weight:900;margin:6px 0 18px}.tag{display:inline-block;font-size:17px;font-weight:800;padding:0;border-radius:0;background:transparent;color:#f4f4f4}.tai{color:#ffbd69}.xiu{color:#7db5ff}.special{color:#d4a5ff}.btn{border:0;border-radius:32px;padding:15px 15px;font-size:16px;font-weight:700;background:#f4f4f4;color:#111;width:100%;cursor:pointer}.btn.secondary{background:#222;color:#f4f4f4}.btnrow{display:flex;gap:9px}.btnrow .btn{flex:1}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}.simbox{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.simdice{font-size:25px;font-weight:850;letter-spacing:5px}.simtotal{font-size:24px;font-weight:900}.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}.cell{aspect-ratio:1;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:850;background:#26354a;border:1px solid #344760}.cell.t{background:#654323;color:#ffe0b5}.cell.x{background:#244a70;color:#d5eaff}.cell.s{background:#49315f;color:#f1d9ff}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0d1727;border:1px solid var(--line);border-radius:12px;padding:10px}.stat b{display:block;font-size:20px;margin-bottom:3px}.stat span{font-size:11px;color:var(--muted)}.barrow{display:grid;grid-template-columns:42px 1fr 28px;gap:8px;align-items:center;margin:9px 0;font-size:12px;color:var(--muted)}.bar{height:9px;background:#26354a;border-radius:10px;overflow:hidden}.fill{height:100%;background:var(--blue);border-radius:10px}.history{display:flex;flex-direction:column;gap:7px;max-height:290px;overflow:auto}.item{display:flex;justify-content:space-between;align-items:center;background:#0d1727;border:1px solid var(--line);border-radius:11px;padding:10px 11px;font-size:13px}.item small{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:12px 2px}.footer{text-align:center;color:#71839d;font-size:11px;padding:16px 0 5px}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="brand">DICE ANALYZER 9.0</div><div class="sub">THỐNG KÊ • LỊCH SỬ • MÔ PHỎNG</div></div><div class="pill" style="color:#58d66b;border-color:#15351d;background:#06150a">LIVE DEMO</div></header>
+<section class="card">
+<div class="section" style="font-size:22px">DICE ANALYZER 9.0</div>
+<div style="font-size:21px;font-weight:800;margin:22px 0 18px">PHIÊN ĐANG NHẬP: <span id="sessionLabel">#467848</span></div><input id="sid" type="hidden" value="467848">
+<div class="dice" id="diceInputs"></div>
+<div class="result"><div class="big" id="total">3 điểm</div><div class="tag special" id="classify">Đặc biệt</div></div>
+<button class="btn" id="save">Lưu kết quả và chuyển phiên</button>
+</section>
+<section class="card">
+<div class="row" style="justify-content:space-between;margin-bottom:14px"><div class="section" style="margin:0">PHÂN TÍCH PHIÊN TIẾP THEO</div><div class="pill" style="color:#68a7ff">Mô phỏng</div></div>
+<div style="font-size:20px;font-weight:800;margin-bottom:12px" id="simSession">#467849</div>
+<div class="simbox"><div><div class="simdice" id="simdice">⚀ ⚁ ⚂</div><div class="sub" id="simlabel">Tổ hợp mô phỏng</div></div><div style="text-align:right"><div class="simtotal" id="simtotal">6 điểm</div><div class="tag xiu" id="simclass">Xỉu</div></div></div>
+<button class="btn secondary" style="margin-top:13px" id="simulate">Mô phỏng tổ hợp khác</button>
+</section>
+<section class="card">
+<div class="section">LỊCH SỬ Ô VUÔNG</div><div class="grid" id="grid"></div><div class="hint">Ô mới nhất nằm cuối bảng. Chạm vào ô để xem chi tiết phiên.</div>
+</section>
+<section class="card">
+<div class="section">THỐNG KÊ TỔNG QUAN</div><div class="stats" id="stats"></div>
+<div style="margin-top:15px;font-weight:750;font-size:13px">Tần suất mặt xúc xắc</div><div id="facebars"></div>
+<div style="margin-top:15px;font-weight:750;font-size:13px">Tần suất tổng điểm</div><div id="sumBars"></div>
+</section>
+<section class="card"><div class="section">LỊCH SỬ CHI TIẾT</div><div class="history" id="history"></div><button class="btn secondary" id="clear" style="margin-top:12px">XÓA LỊCH SỬ TRÊN THIẾT BỊ</button></section>
+<div class="footer">Dữ liệu lưu cục bộ trên thiết bị này • Không đồng bộ lên máy chủ</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+let dice=[1,1,1], rows=JSON.parse(localStorage.getItem('diceRows')||'[]');
+function kind(n){return n===3||n===18?'Đặc biệt':n<=10?'Xỉu':'Tài'}
+function cls(n){return n===3||n===18?'s':n<=10?'x':'t'}
+function drawInputs(){ $('diceInputs').innerHTML=dice.map((v,i)=>`<div class="diebox"><label>Viên xúc xắc ${i+1}</label><div class="choices">${[1,2,3,4,5,6].map(x=>`<button type="button" class="choice ${x===v?'selected':''}" data-i="${i}" data-v="${x}" aria-pressed="${x===v}">${x}</button>`).join('')}</div></div>`).join(''); document.querySelectorAll('#diceInputs .choice').forEach(b=>b.onclick=()=>{dice[+b.dataset.i]=+b.dataset.v;drawInputs();updateResult()});}
+function updateResult(){let n=dice.reduce((a,b)=>a+b,0);$('total').textContent=n+' điểm';$('classify').textContent=kind(n);$('classify').className='tag '+cls(n)}
+function save(){if(dice.some(v=>!Number.isInteger(v)||v<1||v>6)){alert('Vui lòng nhập đủ 3 viên, mỗi viên từ 1 đến 6.');return}let id=$('sid').value.trim();if(!id){alert('Vui lòng nhập mã phiên.');return}if(rows.some(r=>r.id===id)){alert('Mã phiên đã tồn tại.');return}let total=dice.reduce((a,b)=>a+b,0);rows.push({id,dice:[...dice],total,time:new Date().toLocaleString('vi-VN')});localStorage.setItem('diceRows',JSON.stringify(rows));let next=String((Number(id)||rows.length)+1);$('sid').value=next;$('sessionLabel').textContent='#'+next;$('simSession').textContent='#'+next;render()}
+function simulate(){let d=[1,2,3].map(()=>1+Math.floor(Math.random()*6)),n=d.reduce((a,b)=>a+b,0);$('simdice').textContent=d.map(x=>faces[x-1]).join(' ');$('simlabel').textContent='Mô phỏng ngẫu nhiên • '+d.join(' – ');$('simtotal').textContent=n+' điểm';$('simclass').textContent=kind(n);$('simclass').className='tag '+cls(n)}
+function render(){let n=rows.length,t=rows.filter(r=>r.total>=11&&r.total<=17).length,x=rows.filter(r=>r.total>=4&&r.total<=10).length,s=n-t-x;$('stats').innerHTML=`<div class="stat"><b>${n}</b><span>Tổng phiên</span></div><div class="stat"><b class="tai">${t}</b><span>Tài</span></div><div class="stat"><b class="xiu">${x}</b><span>Xỉu</span></div>`+(s?`<div class="stat"><b>${s}</b><span>Bộ ba</span></div>`:'');
+$('grid').innerHTML=rows.length?rows.slice(-80).map((r,i)=>`<div class="cell ${cls(r.total)}" title="Phiên ${r.id}: ${r.dice.join('-')} = ${r.total}" data-i="${rows.length- Math.min(rows.length,80)+i}">${r.total}</div>`).join(''):'<div class="empty" style="grid-column:1/-1">Chưa có dữ liệu. Hãy nhập kết quả phiên đầu tiên.</div>';
+document.querySelectorAll('.cell').forEach(el=>el.onclick=()=>{let r=rows[+el.dataset.i];alert(`Phiên ${r.id}\\nXúc xắc: ${r.dice.join(' – ')}\\nTổng: ${r.total}\\nKết quả: ${kind(r.total)}\\n${r.time||''}`)});
+$('history').innerHTML=rows.length?[...rows].reverse().map(r=>`<div class="item"><div><b>#${r.id}</b><br><small>${r.dice.join(' – ')} • ${r.time||''}</small></div><div style="text-align:right"><b>${r.total}</b><br><small class="${cls(r.total)==='t'?'tai':cls(r.total)==='x'?'xiu':'special'}">${kind(r.total)}</small></div></div>`).join(''):'<div class="empty">Chưa có phiên nào được lưu.</div>';
+let f=[0,0,0,0,0,0], sums=Array(19).fill(0);rows.forEach(r=>{r.dice.forEach(v=>f[v-1]++);sums[r.total]++});let max=Math.max(1,...f);$('facebars').innerHTML=f.map((v,i)=>`<div class="barrow"><span>${faces[i]} ${i+1}</span><div class="bar"><div class="fill" style="width:${v/max*100}%"></div></div><b>${v}</b></div>`).join('');
+let used=sums.map((v,i)=>({v,i})).filter(o=>o.v).sort((a,b)=>a.i-b.i);let mx=Math.max(1,...used.map(o=>o.v));$('sumBars').innerHTML=used.length?used.map(o=>`<div class="barrow"><span>Tổng ${o.i}</span><div class="bar"><div class="fill" style="width:${o.v/mx*100}%"></div></div><b>${o.v}</b></div>`).join(''):'<div class="empty">Chưa có dữ liệu để thống kê.</div>'}
+$('save').onclick=save;$('simulate').onclick=simulate;$('clear').onclick=()=>{if(confirm('Xóa toàn bộ lịch sử đã lưu trên thiết bị này?')){rows=[];localStorage.removeItem('diceRows');render()}};if(rows.length){let last=Number(rows[rows.length-1].id);if(Number.isFinite(last))$('sid').value=String(last+1)}$('sessionLabel').textContent='#'+$('sid').value;$('simSession').textContent='#'+(Number($('sid').value)+1);drawInputs();updateResult();render();simulate();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
